@@ -1,0 +1,42 @@
+[project]
+name = "wvl_SeisVoir"
+version = "0.1.0"
+description = "Interactive desktop SEG-Y viewer: wiggle/colour display, bandpass, AGC, frequency and FK spectra, and header tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10",
+    "numpy>=2.0",
+    "obspy>=1.5.0",
+    "pandas>=2.2",
+    "scipy>=1.14",
+]
+
+[project.scripts]
+wvl_SeisVoir = "wvl_SeisVoir.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.13"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+# uv's own Python always includes Tkinter; a system Python often does not.
+python-preference = "only-managed"
+
+[tool.uv.build-backend]
+module-name = "wvl_SeisVoir"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

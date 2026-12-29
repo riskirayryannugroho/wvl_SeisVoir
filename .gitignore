@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Seismic data and results: never commit
+*.sgy
+*.segy
+*.SGY
+*.SEGY
+output/
